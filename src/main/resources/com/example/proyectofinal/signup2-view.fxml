@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.proyectofinal.Signup2Controller"
+      spacing="18" alignment="TOP_CENTER"
+      style="-fx-background-color: white;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="NEW ACCOUNT APPLICATION FORM - PAGE 2"
+           style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+
+    <Label text="Additional Details"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <GridPane hgap="15" vgap="15">
+
+        <Label text="Religion:" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="religionBox" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Income:" GridPane.rowIndex="1"/>
+        <TextField fx:id="incomeField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Education:" GridPane.rowIndex="2"/>
+        <TextField fx:id="educationField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Occupation:" GridPane.rowIndex="3"/>
+        <TextField fx:id="occupationField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    </GridPane>
+
+    <Button fx:id="nextBtn" text="Next"
+            style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 14px;"
+            maxWidth="150"/>
+
+    <Label fx:id="messageLabel" style="-fx-text-fill: red; -fx-font-size: 14;" />
+
+</VBox>

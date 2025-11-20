@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.proyectofinal.PinChangeController"
+            prefWidth="960" prefHeight="1080">
+
+    <ImageView fitWidth="960" fitHeight="1080" preserveRatio="false">
+        <Image url="@atm.jpg" />
+    </ImageView>
+
+    <VBox fx:id="mainPanel" alignment="CENTER" spacing="25"
+          style="-fx-background-color: rgba(0,0,0,0.8); -fx-padding: 40; -fx-background-radius: 20;"
+          layoutX="280" layoutY="300" prefWidth="400" prefHeight="480">
+
+        <Label text="CAMBIO DE PIN"
+               style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Label text="Ingrese su nuevo PIN de 4 dígitos:"
+               style="-fx-text-fill: #ecf0f1; -fx-font-size: 14px;"/>
+
+        <VBox spacing="15" alignment="CENTER">
+            <PasswordField fx:id="newPinField" promptText="Nuevo PIN (4 dígitos)"
+                           style="-fx-font-size: 16px; -fx-pref-width: 250px; -fx-pref-height: 40; -fx-alignment: center;"/>
+
+            <PasswordField fx:id="confirmPinField" promptText="Confirmar PIN"
+                           style="-fx-font-size: 16px; -fx-pref-width: 250px; -fx-pref-height: 40; -fx-alignment: center;"/>
+        </VBox>
+
+        <Label text="• El PIN debe tener 4 dígitos\n• No use números consecutivos\n• No use su fecha de nacimiento"
+               style="-fx-text-fill: #bdc3c7; -fx-font-size: 12px; -fx-alignment: center; -fx-wrap-text: true;"/>
+
+        <Label fx:id="messageLabel" text=""
+               style="-fx-text-fill: #f39c12; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-wrap-text: true;"
+               prefWidth="350"/>
+
+        <VBox spacing="10" alignment="CENTER">
+            <Button fx:id="changeBtn" text="CAMBIAR PIN"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleChangePin"/>
+
+            <Button fx:id="backBtn" text="VOLVER"
+                    style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleBack"/>
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.proyectofinal.AdminLoginController"
+      alignment="CENTER" spacing="20"
+      style="-fx-background-color: #2c3e50; -fx-padding: 40;"
+      prefWidth="400" prefHeight="450">
+
+    <Label text="🔐 ADMINISTRADOR"
+           style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label text="Sistema Bancario - Panel de Control"
+           style="-fx-text-fill: #ecf0f1; -fx-font-size: 14px;"/>
+
+    <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20; -fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 10;">
+        <TextField fx:id="usuarioField" promptText="Usuario Administrador"
+                   style="-fx-font-size: 14px; -fx-pref-width: 250px; -fx-pref-height: 40;"/>
+
+        <PasswordField fx:id="contrasenaField" promptText="Contraseña"
+                       style="-fx-font-size: 14px; -fx-pref-width: 250px; -fx-pref-height: 40;"/>
+
+        <Label fx:id="messageLabel" text=""
+               style="-fx-text-fill: #f39c12; -fx-font-size: 13px; -fx-font-weight: bold; -fx-wrap-text: true;"
+               prefWidth="250"/>
+
+        <Button fx:id="loginBtn" text="INICIAR SESIÓN"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 16px; -fx-min-width: 200; -fx-min-height: 40;"
+                onAction="#handleLogin"/>
+
+        <Button fx:id="backBtn" text="VOLVER AL LOGIN"
+                style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-min-width: 200; -fx-min-height: 35;"
+                onAction="#handleBack"/>
+    </VBox>
+
+    <Label text=" Acceso restringido al personal autorizado"
+           style="-fx-text-fill: #e74c3c; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+
+</VBox>

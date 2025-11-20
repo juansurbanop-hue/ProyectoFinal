@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.proyectofinal.EmpleadoManagerController"
+      alignment="TOP_CENTER" spacing="20"
+      style="-fx-background-color: #f6f9fc; -fx-padding: 20;"
+      prefWidth="1100" prefHeight="700">
+
+    <Label text="👨‍💼 GESTIÓN ADMINISTRATIVA"
+           style="-fx-text-fill: #2c3e50; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label text="Administración de Empleados y Clientes"
+           style="-fx-text-fill: #7f8c8d; -fx-font-size: 16px;"/>
+
+    <HBox spacing="30" alignment="TOP_CENTER">
+
+        <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;" prefWidth="350">
+            <Label text="➕ REGISTRAR EMPLEADO"
+                   style="-fx-text-fill: #2c3e50; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="nombreField" promptText="Nombre completo"
+                       style="-fx-font-size: 14px; -fx-pref-height: 35;"/>
+
+            <TextField fx:id="usuarioField" promptText="Nombre de usuario"
+                       style="-fx-font-size: 14px; -fx-pref-height: 35;"/>
+
+            <PasswordField fx:id="contrasenaField" promptText="Contraseña"
+                           style="-fx-font-size: 14px; -fx-pref-height: 35;"/>
+
+            <Label fx:id="empleadoMessage" text=""
+                   style="-fx-text-fill: #e74c3c; -fx-font-size: 12px; -fx-wrap-text: true;"/>
+
+            <Button fx:id="guardarBtn" text="💾 GUARDAR EMPLEADO"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-height: 40;"
+                    onAction="#handleGuardarEmpleado"/>
+
+            <Button fx:id="eliminarBtn" text="🗑️ ELIMINAR SELECCIONADO"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-height: 40;"
+                    onAction="#handleEliminarEmpleado"/>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-background-radius: 10;" prefWidth="400">
+            <Label text="👥 EMPLEADOS REGISTRADOS"
+                   style="-fx-text-fill: #2c3e50; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="empleadosTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="nombreColumn" text="Nombre" prefWidth="170"/>
+                    <TableColumn fx:id="usuarioColumn" text="Usuario" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="empleadosCount" text="Total: 0 empleados"
+                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+        </VBox>
+
+        <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-background-radius: 10;" prefWidth="400">
+            <Label text="👥 CLIENTES REGISTRADOS"
+                   style="-fx-text-fill: #2c3e50; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="clientesTable" prefHeight="300">
+                <columns>
+                    <TableColumn fx:id="cardColumn" text="Tarjeta" prefWidth="180"/>
+                    <TableColumn fx:id="clienteColumn" text="Cliente" prefWidth="170"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="clientesCount" text="Total: 0 clientes"
+                   style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button fx:id="transaccionesBtn" text="💳 VER TRANSACCIONES"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 180;"
+                        onAction="#handleVerTransacciones"/>
+
+                <Button fx:id="refreshClientesBtn" text="🔄 ACTUALIZAR"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 100;"
+                        onAction="#handleRefreshClientes"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER">
+        <Button fx:id="reporteBtn" text="📊 GENERAR REPORTE COMPLETO"
+                style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 220; -fx-min-height: 40;"
+                onAction="#handleGenerarReporte"/>
+
+        <Button fx:id="actualizarTodoBtn" text="🔄 ACTUALIZAR TODO"
+                style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 150; -fx-min-height: 40;"
+                onAction="#handleActualizarTodo"/>
+
+        <Button fx:id="salirBtn" text="🚪 SALIR"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 100; -fx-min-height: 40;"
+                onAction="#handleSalir"/>
+    </HBox>
+
+    <Label fx:id="mensajeGlobal" text=""
+           style="-fx-text-fill: #e74c3c; -fx-font-size: 14px; -fx-font-weight: bold; -fx-wrap-text: true;"
+           prefWidth="1000"/>
+
+</VBox>

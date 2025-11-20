@@ -7,44 +7,47 @@ import java.sql.Statement;
 
 public class Conn {
 
-    private Connection c;
-    private Statement s;
+    private static Conn instance;
+    private Connection connection;
 
-    public Conn() {
+    private final String URL = "jdbc:mysql://localhost:3306/sistemadegestiondebanco";
+    private final String USER = "root";
+    private final String PASS = "Proyecto67345";
+
+    private Conn() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            c = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/sistemadegestiondebanco",
-                    "root",
-                    "Urbanperro17"
-            );
-            s = c.createStatement();
-            System.out.println("✅ Conexión exitosa a la base de datos MySQL.");
-        } catch (ClassNotFoundException e) {
-            System.err.println("❌ Error: No se encontró el driver JDBC de MySQL.");
-            e.printStackTrace();
-        } catch (SQLException e) {
-            System.err.println("❌ Error al conectar con la base de datos:");
-            e.printStackTrace();
+            connection = DriverManager.getConnection(URL, USER, PASS);
+            System.out.println("✅ Conexión establecida correctamente.");
+        } catch (Exception e) {
+            System.err.println("❌ Error al conectar con MySQL: " + e.getMessage());
         }
     }
 
+
+    public static Conn getInstance() {
+        if (instance == null) {
+            instance = new Conn();
+        }
+        return instance;
+    }
+
     public Connection getConnection() {
-        return c;
+        return connection;
     }
 
-    public Statement getStatement() {
-        return s;
+    public Statement createStatement() throws SQLException {
+        return connection.createStatement();
     }
 
-    public void close() {
+    public void closeConnection() {
         try {
-            if (s != null) s.close();
-            if (c != null) c.close();
-            System.out.println("🔒 Conexión cerrada correctamente.");
+            if (connection != null) {
+                connection.close();
+                System.out.println("🔒 Conexión cerrada correctamente.");
+            }
         } catch (SQLException e) {
-            System.err.println("⚠️ Error al cerrar la conexión:");
-            e.printStackTrace();
+            System.err.println("⚠️ Error al cerrar la conexión: " + e.getMessage());
         }
     }
 }

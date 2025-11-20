@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.proyectofinal.AdminPanelController"
+      alignment="TOP_CENTER" spacing="25"
+      style="-fx-background-color: #ecf0f1; -fx-padding: 30;"
+      prefWidth="800" prefHeight="600">
+
+    <Label text="🏢 PANEL ADMINISTRATIVO"
+           style="-fx-text-fill: #2c3e50; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label text="Gestión de Empleados y Sistema"
+           style="-fx-text-fill: #7f8c8d; -fx-font-size: 16px;"/>
+
+    <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-background-radius: 10;">
+        <Label text="👥 EMPLEADOS REGISTRADOS"
+               style="-fx-text-fill: #2c3e50; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="empleadosTable" prefHeight="250">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="nombreColumn" text="Nombre" prefWidth="200"/>
+                <TableColumn fx:id="usuarioColumn" text="Usuario" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="contadorLabel" text="Total: 0 empleados"
+               style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <VBox spacing="15" alignment="CENTER">
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="agregarBtn" text="➕ REGISTRAR EMPLEADO"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleAgregarEmpleado"/>
+
+            <Button fx:id="eliminarBtn" text="🗑️ ELIMINAR EMPLEADO"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleEliminarEmpleado"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="transaccionesBtn" text="💳 VER TRANSACCIONES"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleVerTransacciones"/>
+
+            <Button fx:id="reportesBtn" text="📊 GENERAR REPORTE"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 200; -fx-min-height: 40;"
+                    onAction="#handleGenerarReporte"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="actualizarBtn" text="🔄 ACTUALIZAR"
+                    style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 150; -fx-min-height: 35;"
+                    onAction="#handleActualizar"/>
+
+            <Button fx:id="salirBtn" text="🚪 SALIR"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-min-width: 150; -fx-min-height: 35;"
+                    onAction="#handleSalir"/>
+        </HBox>
+    </VBox>
+
+    <!-- Mensaje de estado -->
+    <Label fx:id="mensajeLabel" text=""
+           style="-fx-text-fill: #e74c3c; -fx-font-size: 14px; -fx-font-weight: bold; -fx-wrap-text: true;"
+           prefWidth="700"/>
+
+</VBox>
